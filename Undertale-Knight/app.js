@@ -55,7 +55,9 @@ const keyNames = {
   27: "Escape", 32: "Space", 37: "Left", 38: "Up", 39: "Right", 40: "Down",
   46: "Delete", 88: "X", 90: "Z", 67: "C",
 };
-let controls = loadControls();
+let editedControls = loadControls();
+let controls = { ...editedControls };
+let usingDefaultControls = false;
 let capturingControl = null;
 
 function setStatus(message, current = 0, total = 1) {
@@ -784,6 +786,24 @@ function saveControls() {
   } catch (cause) {
     setSaveStatus(cause.message || "Could not save control bindings.");
   }
+  editedControls = { ...controls };
+  usingDefaultControls = false;
+  renderControls();
+}
+
+function toggleControls() {
+  if (usingDefaultControls) {
+    controls = { ...editedControls };
+    usingDefaultControls = false;
+    setSaveStatus("Using edited controls.");
+  } else {
+    if (Object.keys(defaultControls).some(action => controls[action] !== defaultControls[action])) {
+      editedControls = { ...controls };
+    }
+    controls = { ...defaultControls };
+    usingDefaultControls = true;
+    setSaveStatus("Using default controls.");
+  }
   renderControls();
 }
 
@@ -838,6 +858,8 @@ cancelKeyPickerButton.addEventListener("click", () => {
 closeControlsButton.addEventListener("click", closeControlsMenu);
 resetControlsButton.addEventListener("click", () => {
   controls = { ...defaultControls };
+  editedControls = { ...defaultControls };
+  usingDefaultControls = false;
   capturingControl = null;
   keyPicker.hidden = true;
   saveControls();
@@ -856,6 +878,11 @@ window.addEventListener("keydown", event => {
     event.preventDefault();
     return;
   }
+  if ((event.key === "3" || event.code === "Digit3" || event.code === "Numpad3") && loading.hidden && !event.repeat) {
+    toggleControls();
+    event.preventDefault();
+    return;
+  }
   if (event.key === "1" && loading.hidden && !event.repeat) {
     document.body.classList.toggle("buttons-hidden");
     event.preventDefault();
@@ -869,6 +896,10 @@ window.addEventListener("keyup", event => {
     return;
   }
   if ((event.key === "2" || event.code === "Digit2" || event.code === "Numpad2") && loading.hidden) {
+    event.preventDefault();
+    return;
+  }
+  if ((event.key === "3" || event.code === "Digit3" || event.code === "Numpad3") && loading.hidden) {
     event.preventDefault();
     return;
   }
