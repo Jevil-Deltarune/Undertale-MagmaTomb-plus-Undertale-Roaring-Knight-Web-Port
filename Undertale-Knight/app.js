@@ -37,6 +37,10 @@ const controlsMenu = document.getElementById("controls-menu");
 const closeControlsButton = document.getElementById("close-controls");
 const resetControlsButton = document.getElementById("reset-controls");
 const controlButtons = Array.from(document.querySelectorAll("[data-control]"));
+const keyPicker = document.getElementById("key-picker");
+const keyPickerTitle = document.getElementById("key-picker-title");
+const keyPickerButtons = Array.from(document.querySelectorAll("[data-key]"));
+const cancelKeyPickerButton = document.getElementById("cancel-key-picker");
 const defaultControls = Object.freeze({
   up: 38,
   down: 40,
@@ -787,13 +791,14 @@ function renderControls() {
   for (const button of controlButtons) {
     const action = button.dataset.control;
     button.textContent = action === capturingControl
-      ? "PRESS A KEY..."
+      ? "CHOOSE A KEY..."
       : getKeyName(controls[action]);
   }
 }
 
 function openControlsMenu() {
   capturingControl = null;
+  keyPicker.hidden = true;
   controlsMenu.hidden = false;
   renderControls();
   closeControlsButton.focus();
@@ -801,6 +806,7 @@ function openControlsMenu() {
 
 function closeControlsMenu() {
   capturingControl = null;
+  keyPicker.hidden = true;
   controlsMenu.hidden = true;
   renderControls();
   canvas.focus();
@@ -809,35 +815,37 @@ function closeControlsMenu() {
 for (const button of controlButtons) {
   button.addEventListener("click", () => {
     capturingControl = button.dataset.control;
+    keyPickerTitle.textContent = `Choose a key for ${button.previousElementSibling.textContent}`;
+    keyPicker.hidden = false;
     renderControls();
+    keyPickerButtons[0].focus();
   });
 }
+for (const button of keyPickerButtons) {
+  button.addEventListener("click", () => {
+    if (!capturingControl) return;
+    controls[capturingControl] = Number(button.dataset.key);
+    capturingControl = null;
+    keyPicker.hidden = true;
+    saveControls();
+  });
+}
+cancelKeyPickerButton.addEventListener("click", () => {
+  capturingControl = null;
+  keyPicker.hidden = true;
+  renderControls();
+});
 closeControlsButton.addEventListener("click", closeControlsMenu);
 resetControlsButton.addEventListener("click", () => {
   controls = { ...defaultControls };
   capturingControl = null;
+  keyPicker.hidden = true;
   saveControls();
 });
 
 window.addEventListener("keydown", event => {
   if (!controlsMenu.hidden) {
     event.preventDefault();
-    if (capturingControl) {
-      if (event.repeat || event.key === "Escape") {
-        if (event.key === "Escape") {
-          capturingControl = null;
-          renderControls();
-        }
-        return;
-      }
-      const keyCode = getEventKeyCode(event);
-      if (keyCode != null) {
-        controls[capturingControl] = keyCode;
-        capturingControl = null;
-        saveControls();
-      }
-      return;
-    }
     if (event.key === "Escape") {
       closeControlsMenu();
     }

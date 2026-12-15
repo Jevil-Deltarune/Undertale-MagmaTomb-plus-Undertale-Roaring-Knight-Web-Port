@@ -46,8 +46,9 @@ device.
 
 Press **1** during gameplay to hide all page buttons; press **1** again to show
 them. Press **2** during gameplay to open the remappable game controls menu.
-Use the save buttons to export or import Undertale-Knight saves. Saves are
-stored separately from Magma-Tomb saves.
+Select a control and click one of the visible key buttons to remap it. Use the
+save buttons to export or import Undertale-Knight saves. Saves are stored
+separately from Magma-Tomb saves.
 
 ## Credits and licenses
 
