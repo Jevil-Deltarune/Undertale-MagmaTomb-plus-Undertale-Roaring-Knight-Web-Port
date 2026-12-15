@@ -59,5 +59,4 @@ Magma-Tomb and Undertale-Knight game files came from
 Both packages use Butterscotch, an open-source Undertale runner licensed under
 AGPL-3.0, and the `coi-serviceworker` helper, licensed under MIT. See each
 folder's `NOTICE.txt` and license files for details. Any additional music
-(`.ogg`) or sound effects (`.wav` and/or `.ogg`) must be provided from your own
-legally obtained files.
+(`.ogg`) or sound effects (`.wav` and/or `.ogg`) must be provided from your own legally obtained files.
