@@ -710,8 +710,18 @@ soundEffectsInput.addEventListener("change", async () => {
   }
 });
 startButton.addEventListener("click", () => startGame().catch(showError));
-window.addEventListener("keydown", event => sendKey(event, true));
-window.addEventListener("keyup", event => sendKey(event, false));
+window.addEventListener("keydown", event => {
+  if (event.key === "1" && loading.hidden && !event.repeat) {
+    document.body.classList.toggle("buttons-hidden");
+    event.preventDefault();
+    return;
+  }
+  sendKey(event, true);
+});
+window.addEventListener("keyup", event => {
+  if (event.key === "1" && loading.hidden) return;
+  sendKey(event, false);
+});
 window.addEventListener("beforeunload", () => {
   if (worker) worker.terminate();
   for (const url of objectUrls) URL.revokeObjectURL(url);
