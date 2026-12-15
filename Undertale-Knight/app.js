@@ -51,6 +51,7 @@ const defaultControls = Object.freeze({
   confirm: 90,
   cancel: 88,
   menu: 67,
+  pause: 80,
 });
 const keyNames = {
   8: "Backspace", 9: "Tab", 13: "Enter", 16: "Shift", 17: "Control", 18: "Alt",
