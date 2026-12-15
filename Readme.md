@@ -44,8 +44,9 @@ device.
 3. Optionally select your music and sound-effect folders.
 4. When the game files finish loading, click **START GAME**.
 
-Press **1** during gameplay to hide all page buttons; press **1** again to show
-them. Press **2** during gameplay to open the remappable game controls menu.
+Press **1** during gameplay to hide page buttons; press **1** again to show
+them. Buttons in the controls menu remain visible. Press **2** during gameplay
+to open the remappable game controls menu.
 Select **USE DEFAULT CONTROLS** or **USE MY KEYBINDS** in that menu to switch
 between control sets. To change your keybinds, select a control and click one
 of the visible key buttons. Press **3** during gameplay to toggle the control

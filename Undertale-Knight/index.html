@@ -27,7 +27,7 @@
     }
     button:hover, button:focus-visible { background: #fff; color: #000; }
     button[hidden], input[hidden] { display: none; }
-    body.buttons-hidden button { display: none !important; }
+    body.buttons-hidden > :not(#controls-menu) button { display: none !important; }
     #save-actions {
       position: fixed; top: max(10px, env(safe-area-inset-top));
       left: max(10px, env(safe-area-inset-left)); z-index: 20;
