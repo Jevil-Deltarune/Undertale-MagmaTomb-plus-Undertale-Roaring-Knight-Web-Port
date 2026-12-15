@@ -1,49 +1,62 @@
-# Undertale: Magma-Tomb Web Port
+# Undertale Web Ports
 
-A browser-based port of the **Undertale Magma-Tomb** mod.
+Browser-based ports for Undertale mods, with a separate launcher folder for
+each game.
 
-## Features
+## Magma-Tomb
 
-- Runs in a desktop web browser with no separate game-runner installation.
-- Loads the game directly from the included `Magma-Tomb` folder.
-- Lets you add the matching Undertale music and sound effects from your own
-  files.
-- Saves progress in browser storage. Save files can also be exported and
-  imported using the buttons above the game. (Or by going into /Magma-Tomb/Game-Save/ and copying file0, file9, and Undertale.ini into a safe place in your files)
-- Displays a loading progress bar while preparing the game.
-- If there is no Game-Save folder inside of the extracted Magma-Tomb folder it will automatically make one when you start the game after uploading the game files.
+Open [Magma-Tomb/index.html](./Magma-Tomb/index.html) and select the
+`Magma-Tomb` folder when prompted.
 
-## Download
+## Undertale: The Roaring Knight
 
-[Download the web port as a ZIP file](https://github.com/Jevil-Deltarune/Undertale-MagmaTomb-Web-Port/releases/download/Magma/Magma-Tomb.zip)
+Open [Undertale-Knight/index.html](./Undertale-Knight/index.html) and select
+the `Undertale-Knight` folder when prompted. The launcher includes its own
+game data, runner, and runtime manifest. You can optionally load matching
+Undertale music and sound effects from your own folders.
 
-The ZIP contains the `Magma-Tomb` folder. **Extract the ZIP before playing**;
-the game will not run from inside the compressed archive.
+Both launchers support browser saves and save export/import. In supported
+browsers, selecting a game folder with write access also stores saves in its
+`Game-Save` subfolder.
 
-## Setup
+## Magma-Tomb setup
 
-1. Download and extract the ZIP linked above.
-2. Open the extracted `Magma-Tomb` folder.
-3. Open `index.html` in a modern desktop browser, such as Chrome or Edge.
-4. On the loading screen, choose **UPLOAD GAME FOLDER** and select the
+1. Download and extract the
+   [Magma-Tomb ZIP](https://github.com/Jevil-Deltarune/Undertale-MagmaTomb-Web-Port/releases/download/Magma/Magma-Tomb.zip).
+   **Extract it before playing**; the game will not run from inside the archive.
+2. Open `index.html` in a modern desktop browser, such as Chrome or Edge.
+3. On the loading screen, choose **UPLOAD GAME FOLDER** and select the
    extracted `Magma-Tomb` folder.
-5. To add audio, choose **UPLOAD MUSIC FOLDER** and/or
+4. To add audio, choose **UPLOAD MUSIC FOLDER** and/or
    **UPLOAD SOUND EFFECTS FOLDER**, then select folders containing your
    corresponding audio files.
-6. When the game files finish loading, click **START GAME**.
+5. When the game files finish loading, click **START GAME**.
 
 Use **EXPORT SAVE** to back up your progress as a file, or **IMPORT SAVE** to
 restore a save. Browser saves are kept in that browser's storage on that
-device. (Or by going into /Magma-Tomb/Game-Save/ and copying file0, file9, and Undertale.ini into a safe place in your files)
+device.
+
+## Undertale-Knight setup
+
+1. Open `Undertale-Knight/index.html` in a modern desktop browser.
+2. Choose **UPLOAD GAME FOLDER** and select the extracted `Undertale-Knight`
+   folder.
+3. Optionally select your music and sound-effect folders.
+4. When the game files finish loading, click **START GAME**.
+
+Use the save buttons to export or import Undertale-Knight saves. Saves are
+stored separately from Magma-Tomb saves.
 
 ## Credits and licenses
 
-The mod was created by [Story_Of_Undertale](https://gamebanana.com/mods/708798).
-This package uses Butterscotch, an open-source Undertale runner licensed under
-AGPL-3.0, and the `coi-serviceworker` helper, licensed under MIT. See the
-included `NOTICE.txt` and license files for details.
--Got the magma tomb files from "https://github.com/Camzzz-vrgt/Toby-Web/"
-**Important:** You must provide your own legally obtained Undertale music
-(`.ogg`) and sound effects (`.wav` and/or `.ogg`) files. They are not included
-with this web port.
-I DO NOT CONDONE PIRACY OF ANY KIND GET THE SOUNDTRACK LEGALLY FROM MATERIA MUSIC
+Magma-Tomb was created by
+[Story_Of_Undertale](https://gamebanana.com/mods/708798). Undertale-Knight's
+mod page is listed in its [NOTICE.txt](./Undertale-Knight/NOTICE.txt). The
+Magma-Tomb game files came from
+[Toby-Web](https://github.com/Camzzz-vrgt/Toby-Web/).
+
+Both packages use Butterscotch, an open-source Undertale runner licensed under
+AGPL-3.0, and the `coi-serviceworker` helper, licensed under MIT. See each
+folder's `NOTICE.txt` and license files for details. Any additional music
+(`.ogg`) or sound effects (`.wav` and/or `.ogg`) must be provided from your own
+legally obtained files.

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "gameId": "undertale-roaring-knight",
+  "buildId": "local-undertale-roaring-knight-manifest1",
+  "dataParts": [
+    {
+      "source": "data.win.part1",
+      "size": 14004713,
+      "sha256": "289b18e7d099d3e32b470c090c10e598450e11c61b5fd967304816e9605c8d2c"
+    },
+    {
+      "source": "data.win.part2",
+      "size": 14004713,
+      "sha256": "e8f63ec7d3a7cece0cbf255a6f63215315e09f8b658dcc2b0c2be189ee375d3b"
+    },
+    {
+      "source": "data.win.part3",
+      "size": 14004713,
+      "sha256": "bd575f681f370b3063cc4bcf2512e50d3dc05046d43f7c78d89f50cce4510d0b"
+    },
+    {
+      "source": "data.win.part4",
+      "size": 14004713,
+      "sha256": "a33a8129ded53565d44070d8b59fe50695e3082e585405326d4943d5865dd1ea"
+    },
+    {
+      "source": "data.win.part5",
+      "size": 14004709,
+      "sha256": "c2769e39c3e170646dc17f45f872e6e8d51170f4593cfb134ea5315eeb71fbe1"
+    }
+  ],
+  "files": [
+    {
+      "source": "602.js",
+      "target": "602.js",
+      "required": true,
+      "size": 47016,
+      "sha256": "00aa5e0a77eb8ae72b4e3204372d36e6a2de1e0ec2ed3d3d4cd7d3415e1c1d7a"
+    },
+    {
+      "source": "e288ca6f8130147feb75.wasm",
+      "target": "e288ca6f8130147feb75.wasm",
+      "required": true,
+      "size": 1156180,
+      "sha256": "a5f3febe9b257c446ac80b76e52610adf2e72d9484c4c5b2357652bf0ab30337"
+    },
+    {
+      "source": "abc_123_a.ogg",
+      "target": "abc_123_a.ogg",
+      "required": true,
+      "size": 41445,
+      "sha256": "a2f4db480e9dbecdb0ca3d38b64787cb06517768c68726b002828a9168a49a63"
+    },
+    {
+      "source": "mus_a2.ogg",
+      "target": "mus_a2.ogg",
+      "required": true,
+      "size": 190508,
+      "sha256": "48e6ea6b0e5c5e52c54c3d93150f0d7952d04de982403fdaf05030ece41461b9"
+    }
+  ]
+}
