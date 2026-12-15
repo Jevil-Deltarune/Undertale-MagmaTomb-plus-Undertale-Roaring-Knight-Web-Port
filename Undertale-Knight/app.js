@@ -889,7 +889,7 @@ window.addEventListener("keydown", event => {
     event.preventDefault();
     return;
   }
-  if ((event.key === "3" || event.code === "Digit3" || event.code === "Numpad3") && loading.hidden && !event.repeat) {
+  if ((event.key.toLowerCase() === "a" || event.code === "KeyA") && loading.hidden && !event.repeat) {
     toggleControls();
     event.preventDefault();
     return;
@@ -910,7 +910,7 @@ window.addEventListener("keyup", event => {
     event.preventDefault();
     return;
   }
-  if ((event.key === "3" || event.code === "Digit3" || event.code === "Numpad3") && loading.hidden) {
+  if ((event.key.toLowerCase() === "a" || event.code === "KeyA") && loading.hidden) {
     event.preventDefault();
     return;
   }
