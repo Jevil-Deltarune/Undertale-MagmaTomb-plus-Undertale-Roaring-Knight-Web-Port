@@ -45,8 +45,9 @@ device.
 4. When the game files finish loading, click **START GAME**.
 
 Press **1** during gameplay to hide all page buttons; press **1** again to show
-them. Use the save buttons to export or import Undertale-Knight saves. Saves
-are stored separately from Magma-Tomb saves.
+them. Press **2** during gameplay to open the remappable game controls menu.
+Use the save buttons to export or import Undertale-Knight saves. Saves are
+stored separately from Magma-Tomb saves.
 
 ## Credits and licenses
 

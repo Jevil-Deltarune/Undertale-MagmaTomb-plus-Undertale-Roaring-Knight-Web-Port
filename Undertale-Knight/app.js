@@ -33,6 +33,26 @@ let gameFilesLoaded = false;
 let saveStatusTimeout;
 let lastInstallFile = "";
 let gameDirectoryHandle = null;
+const controlsMenu = document.getElementById("controls-menu");
+const closeControlsButton = document.getElementById("close-controls");
+const resetControlsButton = document.getElementById("reset-controls");
+const controlButtons = Array.from(document.querySelectorAll("[data-control]"));
+const defaultControls = Object.freeze({
+  up: 38,
+  down: 40,
+  left: 37,
+  right: 39,
+  confirm: 90,
+  cancel: 88,
+  menu: 67,
+});
+const keyNames = {
+  8: "Backspace", 9: "Tab", 13: "Enter", 16: "Shift", 17: "Control", 18: "Alt",
+  27: "Escape", 32: "Space", 37: "Left", 38: "Up", 39: "Right", 40: "Down",
+  46: "Delete", 88: "X", 90: "Z", 67: "C",
+};
+let controls = loadControls();
+let capturingControl = null;
 
 function setStatus(message, current = 0, total = 1) {
   status.textContent = message;
@@ -364,7 +384,15 @@ function playAudioChunk(buffer) {
 function sendKey(event, down) {
   if (!worker || loading.hidden === false) return;
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
-  worker.postMessage({ type: "key", down, key: event.keyCode });
+  const pressedKey = getEventKeyCode(event);
+  if (pressedKey == null) return;
+  const action = findControlAction(pressedKey);
+  if (action) {
+    const runnerKey = defaultControls[action];
+    worker.postMessage({ type: "key", down, key: runnerKey });
+  } else {
+    worker.postMessage({ type: "key", down, key: pressedKey });
+  }
 }
 
 const database = new Promise((resolve, reject) => {
@@ -710,7 +738,116 @@ soundEffectsInput.addEventListener("change", async () => {
   }
 });
 startButton.addEventListener("click", () => startGame().catch(showError));
+function getEventKeyCode(event) {
+  if (event.keyCode) return event.keyCode;
+  if (event.which) return event.which;
+  if (event.code) {
+    if (/^Key[A-Z]$/.test(event.code)) return event.code.charCodeAt(3);
+    if (/^Digit[0-9]$/.test(event.code)) return event.code.charCodeAt(5);
+    if (/^Numpad[0-9]$/.test(event.code)) return event.code.charCodeAt(6);
+  }
+  return null;
+}
+
+function findControlAction(keyCode) {
+  return Object.keys(controls).find(action => controls[action] === keyCode);
+}
+
+function getKeyName(keyCode) {
+  if (keyNames[keyCode]) return keyNames[keyCode];
+  if (keyCode >= 65 && keyCode <= 90) return String.fromCharCode(keyCode);
+  if (keyCode >= 48 && keyCode <= 57) return String.fromCharCode(keyCode);
+  if (keyCode >= 96 && keyCode <= 105) return `Num ${keyCode - 96}`;
+  return `Key ${keyCode}`;
+}
+
+function loadControls() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("undertale-knight-controls") || "{}");
+    const result = { ...defaultControls };
+    for (const action of Object.keys(defaultControls)) {
+      if (Number.isInteger(saved[action])) result[action] = saved[action];
+    }
+    return result;
+  } catch {
+    return { ...defaultControls };
+  }
+}
+
+function saveControls() {
+  try {
+    localStorage.setItem("undertale-knight-controls", JSON.stringify(controls));
+  } catch (cause) {
+    setSaveStatus(cause.message || "Could not save control bindings.");
+  }
+  renderControls();
+}
+
+function renderControls() {
+  for (const button of controlButtons) {
+    const action = button.dataset.control;
+    button.textContent = action === capturingControl
+      ? "PRESS A KEY..."
+      : getKeyName(controls[action]);
+  }
+}
+
+function openControlsMenu() {
+  capturingControl = null;
+  controlsMenu.hidden = false;
+  renderControls();
+  closeControlsButton.focus();
+}
+
+function closeControlsMenu() {
+  capturingControl = null;
+  controlsMenu.hidden = true;
+  renderControls();
+  canvas.focus();
+}
+
+for (const button of controlButtons) {
+  button.addEventListener("click", () => {
+    capturingControl = button.dataset.control;
+    renderControls();
+  });
+}
+closeControlsButton.addEventListener("click", closeControlsMenu);
+resetControlsButton.addEventListener("click", () => {
+  controls = { ...defaultControls };
+  capturingControl = null;
+  saveControls();
+});
+
 window.addEventListener("keydown", event => {
+  if (!controlsMenu.hidden) {
+    event.preventDefault();
+    if (capturingControl) {
+      if (event.repeat || event.key === "Escape") {
+        if (event.key === "Escape") {
+          capturingControl = null;
+          renderControls();
+        }
+        return;
+      }
+      const keyCode = getEventKeyCode(event);
+      if (keyCode != null) {
+        controls[capturingControl] = keyCode;
+        capturingControl = null;
+        saveControls();
+      }
+      return;
+    }
+    if (event.key === "Escape") {
+      closeControlsMenu();
+    }
+    return;
+  }
+  if ((event.key === "2" || event.code === "Digit2" || event.code === "Numpad2") && loading.hidden && !event.repeat) {
+    openControlsMenu();
+    event.preventDefault();
+    return;
+  }
   if (event.key === "1" && loading.hidden && !event.repeat) {
     document.body.classList.toggle("buttons-hidden");
     event.preventDefault();
@@ -719,6 +856,14 @@ window.addEventListener("keydown", event => {
   sendKey(event, true);
 });
 window.addEventListener("keyup", event => {
+  if (!controlsMenu.hidden) {
+    event.preventDefault();
+    return;
+  }
+  if ((event.key === "2" || event.code === "Digit2" || event.code === "Numpad2") && loading.hidden) {
+    event.preventDefault();
+    return;
+  }
   if (event.key === "1" && loading.hidden) return;
   sendKey(event, false);
 });
