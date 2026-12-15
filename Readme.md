@@ -53,7 +53,7 @@ are stored separately from Magma-Tomb saves.
 Magma-Tomb was created by
 [Story_Of_Undertale](https://gamebanana.com/mods/708798). Undertale-Knight's
 mod page is listed in its [NOTICE.txt](./Undertale-Knight/NOTICE.txt). The
-Magma-Tomb game files came from
+Magma-Tomb and Undertale-Knight game files came from
 [Toby-Web](https://github.com/Camzzz-vrgt/Toby-Web/).
 
 Both packages use Butterscotch, an open-source Undertale runner licensed under
