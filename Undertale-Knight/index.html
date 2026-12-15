@@ -65,8 +65,11 @@
       min-width: 0; width: 100%; margin: 0; padding: 9px 12px;
       font-size: 14px;
     }
-    #controls-actions { display: flex; justify-content: center; gap: 8px; }
-    #controls-actions button { min-width: 140px; margin-top: 16px; }
+    #controls-presets, #controls-actions {
+      display: flex; justify-content: center; gap: 8px;
+    }
+    #controls-presets button, #controls-actions button { min-width: 140px; margin-top: 16px; }
+    #controls-presets button[aria-pressed="true"] { background: #fff; color: #000; }
     #key-picker { margin-top: 14px; padding-top: 14px; border-top: 2px solid #555; }
     #key-picker[hidden] { display: none; }
     #key-picker-title { margin: 0 0 10px; color: #fff; font-size: 16px; }
@@ -81,8 +84,8 @@
     #key-picker-actions button { min-width: 140px; margin: 0; }
     @media (max-width: 540px) {
       #key-buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      #controls-actions { flex-direction: column; }
-      #controls-actions button { width: 100%; }
+      #controls-presets, #controls-actions { flex-direction: column; }
+      #controls-presets button, #controls-actions button { width: 100%; }
     }
     #error { color: #ff6969; white-space: pre-wrap; }
     #folder-name, #music-name { overflow-wrap: anywhere; color: #aaa; font-size: 13px; }
@@ -99,6 +102,10 @@
     <div id="controls-panel">
       <h2 id="controls-title">GAME CONTROLS</h2>
       <p id="controls-help">Choose a control, then click a key button below. Keyboard capture is also supported.</p>
+      <div id="controls-presets" aria-label="Active control set">
+        <button id="default-controls" type="button" aria-pressed="false">USE DEFAULT CONTROLS</button>
+        <button id="edited-controls" type="button" aria-pressed="false">USE MY KEYBINDS</button>
+      </div>
       <div id="controls-list">
         <div class="control-row"><span>Up</span><button type="button" data-control="up"></button></div>
         <div class="control-row"><span>Down</span><button type="button" data-control="down"></button></div>

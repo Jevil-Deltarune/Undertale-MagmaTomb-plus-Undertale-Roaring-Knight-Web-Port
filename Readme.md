@@ -46,10 +46,11 @@ device.
 
 Press **1** during gameplay to hide all page buttons; press **1** again to show
 them. Press **2** during gameplay to open the remappable game controls menu.
-Select a control and click one of the visible key buttons to remap it. Use the
-save buttons to export or import Undertale-Knight saves. Press **3** during
-gameplay to toggle between the default controls and your edited controls.
-Saves are stored separately from Magma-Tomb saves.
+Select **USE DEFAULT CONTROLS** or **USE MY KEYBINDS** in that menu to switch
+between control sets. To change your keybinds, select a control and click one
+of the visible key buttons. Press **3** during gameplay to toggle the control
+sets without opening the menu. Use the save buttons to export or import
+Undertale-Knight saves. Saves are stored separately from Magma-Tomb saves.
 
 ## Credits and licenses
 

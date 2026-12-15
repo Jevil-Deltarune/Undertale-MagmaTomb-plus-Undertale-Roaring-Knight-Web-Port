@@ -36,6 +36,8 @@ let gameDirectoryHandle = null;
 const controlsMenu = document.getElementById("controls-menu");
 const closeControlsButton = document.getElementById("close-controls");
 const resetControlsButton = document.getElementById("reset-controls");
+const defaultControlsButton = document.getElementById("default-controls");
+const editedControlsButton = document.getElementById("edited-controls");
 const controlButtons = Array.from(document.querySelectorAll("[data-control]"));
 const keyPicker = document.getElementById("key-picker");
 const keyPickerTitle = document.getElementById("key-picker-title");
@@ -791,23 +793,29 @@ function saveControls() {
   renderControls();
 }
 
-function toggleControls() {
-  if (usingDefaultControls) {
-    controls = { ...editedControls };
-    usingDefaultControls = false;
-    setSaveStatus("Using edited controls.");
-  } else {
-    if (Object.keys(defaultControls).some(action => controls[action] !== defaultControls[action])) {
+function setControlsMode(useDefaults) {
+  if (useDefaults) {
+    if (!usingDefaultControls && Object.keys(defaultControls).some(action => controls[action] !== defaultControls[action])) {
       editedControls = { ...controls };
     }
     controls = { ...defaultControls };
     usingDefaultControls = true;
     setSaveStatus("Using default controls.");
+  } else {
+    controls = { ...editedControls };
+    usingDefaultControls = false;
+    setSaveStatus("Using edited controls.");
   }
   renderControls();
 }
 
+function toggleControls() {
+  setControlsMode(!usingDefaultControls);
+}
+
 function renderControls() {
+  defaultControlsButton.setAttribute("aria-pressed", String(usingDefaultControls));
+  editedControlsButton.setAttribute("aria-pressed", String(!usingDefaultControls));
   for (const button of controlButtons) {
     const action = button.dataset.control;
     button.textContent = action === capturingControl
@@ -856,6 +864,8 @@ cancelKeyPickerButton.addEventListener("click", () => {
   renderControls();
 });
 closeControlsButton.addEventListener("click", closeControlsMenu);
+defaultControlsButton.addEventListener("click", () => setControlsMode(true));
+editedControlsButton.addEventListener("click", () => setControlsMode(false));
 resetControlsButton.addEventListener("click", () => {
   controls = { ...defaultControls };
   editedControls = { ...defaultControls };
